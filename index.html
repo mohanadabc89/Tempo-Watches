@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo | Watchmakers since 1962</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#top">Tempo</a>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#craft">Craft</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="cart-pill"><span id="cart-count">0</span> items · $<span id="cart-total">0</span></div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="est">Watchmakers since 1962</p>
+        <h1>They don't make<br>them like this.</h1>
+        <p>Mechanical and quartz watches, tested for 30 days at our bench before they ever reach your wrist. Strap swaps are free for life.</p>
+        <a class="btn" href="#collection">Browse the collection</a>
+      </div>
+      <div class="live-watch">
+        <div class="watch">
+          <div class="strap top"></div>
+          <div class="crown"></div>
+          <div class="case">
+        <div class="dial dial-skeleton big" id="hero-watch">
+          <div class="gear gear-a"></div>
+          <div class="gear gear-b"></div>
+          <div class="gear gear-c"></div>
+          <div class="balance"></div>
+          <div class="hand hour" id="hour-hand"></div>
+          <div class="hand minute" id="minute-hand"></div>
+          <div class="hand second" id="second-hand"></div>
+          <div class="pin"></div>
+        </div>
+          </div>
+          <div class="strap bottom"></div>
+        </div>
+        <div class="stamp">Est.<br>1962</div>
+        <p class="live-label">Set to your time, right now. Tap the watch to wind it.</p>
+      </div>
+    </section>
+
+    <section class="offer">
+      <h2>Winter sale</h2>
+      <p>20% off every Classic watch until December 31.</p>
+    </section>
+
+    <section id="collection" class="collection">
+      <h2>The collection</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="classic">Classic</button>
+        <button class="filter" data-filter="sport">Sport</button>
+        <button class="filter" data-filter="smart">Smart</button>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-category="classic" data-price="240">
+          <div class="photo">
+            <div class="dial dial-cream"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/ledger.jpg" alt="Ledger watch" onerror="this.remove()">
+          </div>
+          <h3>Ledger</h3>
+          <p class="desc">Slim 38mm steel case, cream dial.</p>
+          <div class="row"><span class="price">$240</span><button class="add">Add to cart</button></div>
+        </article>
+
+        <article class="card" data-category="classic" data-price="320">
+          <div class="photo">
+            <div class="dial dial-green"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/fern.jpg" alt="Fern watch" onerror="this.remove()">
+          </div>
+          <h3>Fern</h3>
+          <p class="desc">Automatic movement, forest green dial.</p>
+          <div class="row"><span class="price">$320</span><button class="add">Add to cart</button></div>
+        </article>
+
+        <article class="card" data-category="sport" data-price="410">
+          <div class="photo">
+            <div class="dial dial-ink"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/depth.jpg" alt="Depth 200 watch" onerror="this.remove()">
+          </div>
+          <h3>Depth 200</h3>
+          <p class="desc">200m water resistant, leather strap.</p>
+          <div class="row"><span class="price">$410</span><button class="add">Add to cart</button></div>
+        </article>
+
+        <article class="card" data-category="sport" data-price="290">
+          <div class="photo">
+            <div class="dial dial-orange"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/ridge.jpg" alt="Ridge watch" onerror="this.remove()">
+          </div>
+          <h3>Ridge</h3>
+          <p class="desc">Shock-proof chronograph for the trail.</p>
+          <div class="row"><span class="price">$290</span><button class="add">Add to cart</button></div>
+        </article>
+
+        <article class="card" data-category="smart" data-price="199">
+          <div class="photo">
+            <div class="dial dial-slate"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/signal.jpg" alt="Signal watch" onerror="this.remove()">
+          </div>
+          <h3>Signal</h3>
+          <p class="desc">Hybrid dial with 14-day battery.</p>
+          <div class="row"><span class="price">$199</span><button class="add">Add to cart</button></div>
+        </article>
+
+        <article class="card" data-category="smart" data-price="260">
+          <div class="photo">
+            <div class="dial dial-rose"><div class="hand hour" style="--r:305deg"></div><div class="hand minute" style="--r:60deg"></div><div class="hand second" style="--r:150deg"></div><div class="pin"></div></div>
+            <img src="images/pulse.jpg" alt="Pulse watch" onerror="this.remove()">
+          </div>
+          <h3>Pulse</h3>
+          <p class="desc">Tracks steps and sleep, rose gold case.</p>
+          <div class="row"><span class="price">$260</span><button class="add">Add to cart</button></div>
+        </article>
+      </div>
+
+      <div class="checkout">
+        <button class="btn" id="checkout-btn">Checkout</button>
+        <button class="btn ghost" id="clear-btn">Clear cart</button>
+        <p id="cart-message">Your cart is empty.</p>
+      </div>
+    </section>
+
+    <section id="craft" class="craft">
+      <h2>How we make them</h2>
+      <div class="craft-grid">
+        <div class="craft-box"><h3>Tested 30 days</h3><p>Every watch runs on our bench and must stay within 5 seconds a day.</p></div>
+        <div class="craft-box"><h3>Strap swaps</h3><p>Change your strap for free, any time, for as long as you own the watch.</p></div>
+        <div class="craft-box"><h3>2-year warranty</h3><p>If it stops, we fix it or replace it. No forms to fill in.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="visit">
+    <p>Tempo Watches · 12 Clockmaker Lane · Open daily 10am to 7pm</p>
+    <p>Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

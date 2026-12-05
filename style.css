@@ -1,0 +1,419 @@
+:root {
+  --paper: #efe3c8;
+  --card: #f8f0dc;
+  --ink: #3a281a;
+  --red: #8c2f1b;
+  --brass: #b8862b;
+  --pine: #2f4a3c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(140, 90, 30, 0.35), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(120, 70, 20, 0.35), transparent 45%),
+    radial-gradient(ellipse at 70% 30%, rgba(160, 110, 40, 0.12), transparent 30%),
+    radial-gradient(rgba(58, 40, 26, 0.12) 1px, transparent 1px);
+  background-size: auto, auto, auto, 5px 5px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .brand, .price {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background-color: var(--card);
+  border-bottom: 4px double var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-size: 32px; color: var(--red); text-decoration: none; }
+.topbar nav a { color: var(--ink); text-decoration: none; margin: 0 14px; font-style: italic; }
+.topbar nav a:hover { color: var(--red); text-decoration: underline; }
+.cart-pill {
+  border: 2px solid var(--ink);
+  padding: 6px 16px;
+  border-radius: 4px;
+  background-color: var(--paper);
+  font-size: 14px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 40px;
+}
+.est { margin: 0 0 12px; font-style: italic; color: var(--red); }
+.hero h1 { font-size: clamp(44px, 7vw, 82px); line-height: 1.02; }
+.hero p { max-width: 440px; }
+.hero-text > p:not(.est) { margin: 22px 0 30px; }
+.live-watch { position: relative; text-align: center; }
+.live-label { margin-top: 20px; font-size: 14px; font-style: italic; }
+
+.btn {
+  display: inline-block;
+  background-color: var(--red);
+  color: var(--card);
+  border: 2px solid var(--ink);
+  padding: 12px 26px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.ghost { background-color: var(--card); color: var(--ink); }
+
+/* ---------- watch dial (pure CSS, used as fallback and in hero) ---------- */
+.dial {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 8px solid var(--brass);
+  background-color: var(--dial, #f1e6c9);
+  box-shadow: 0 0 0 3px var(--ink), 0 14px 24px rgba(58, 40, 26, 0.35);
+}
+.dial::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--tick, #3a281a) 0 1.5deg, transparent 1.5deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 76%, #000 77% 92%, transparent 93%);
+  mask: radial-gradient(circle, transparent 76%, #000 77% 92%, transparent 93%);
+}
+.big { width: min(380px, 80vw); height: min(380px, 80vw); border-width: 14px; }
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(var(--r, 0deg));
+  border-radius: 4px;
+  background-color: var(--tick, #3a281a);
+}
+.hand.hour { width: 5%; height: 26%; }
+.hand.minute { width: 3.5%; height: 38%; }
+.hand.second { width: 1.5%; height: 42%; background-color: var(--red); }
+.pin {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 7%; height: 7%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--red);
+}
+
+.dial-ink { --dial: #2b2118; --tick: #efe3c8; }
+.dial-cream { --dial: #f1e6c9; --tick: #3a281a; }
+.dial-green { --dial: #2f4a3c; --tick: #efe3c8; }
+.dial-orange { --dial: #c58b2b; --tick: #3a281a; }
+.dial-slate { --dial: #6d6a5c; --tick: #f8f0dc; }
+.dial-rose { --dial: #d9b9a0; --tick: #3a281a; }
+
+/* ---------- sale banner (grown from the Section 2 sale box) ---------- */
+.offer {
+  width: min(540px, 90%);
+  margin: 0 auto 80px;
+  padding: 34px 40px;
+  background-color: darkred;
+  color: white;
+  text-align: center;
+  border: 6px double var(--brass);
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px gray;
+  letter-spacing: 2px;
+  transform: rotate(-1.5deg);
+}
+.offer h2 { font-size: 34px; }
+.offer p { margin: 6px 0 0; }
+
+/* ---------- collection ---------- */
+.collection, .craft { max-width: 1100px; margin: 0 auto; padding: 0 40px 80px; }
+.collection h2, .craft h2 { font-size: 46px; margin-bottom: 24px; }
+
+.filters { display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
+.filter {
+  background-color: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 7px 20px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-style: italic;
+  cursor: pointer;
+}
+.filter.active { background-color: var(--ink); color: var(--card); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 30px; }
+.card {
+  background-color: var(--card);
+  padding: 18px 18px 22px;
+  border: 2px solid var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: -9px;
+  text-align: center;
+  box-shadow: 6px 6px 0 rgba(58, 40, 26, 0.35);
+  transition: transform 0.25s;
+}
+.card:hover { transform: rotate(-1deg) translateY(-4px); }
+.card.hidden { display: none; }
+
+.photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 230px;
+  margin: 14px 14px 18px;
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.55) contrast(1.05) saturate(0.85);
+}
+
+.card h3 { font-size: 26px; }
+.desc { margin: 4px 14px 18px; font-size: 14px; font-style: italic; }
+.row { display: flex; justify-content: space-between; align-items: center; margin: 0 14px; }
+.price { font-size: 26px; color: var(--red); }
+.add {
+  background-color: var(--pine);
+  color: var(--card);
+  border: 2px solid var(--ink);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.add:hover { background-color: var(--red); }
+
+.checkout { display: flex; align-items: center; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
+#cart-message { margin: 0; font-style: italic; }
+
+/* ---------- craft ---------- */
+.craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.craft-box {
+  padding: 26px;
+  background-color: var(--card);
+  border: 3px double var(--ink);
+}
+.craft-box h3 { font-size: 24px; margin-bottom: 8px; color: var(--pine); }
+.craft-box p { margin: 0; font-size: 15px; }
+
+footer { background-color: var(--ink); color: var(--paper); text-align: center; padding: 30px 20px; font-size: 14px; font-style: italic; border-top: 6px double var(--brass); }
+footer p { margin: 4px 0; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 800px) {
+  .topbar { padding: 12px 16px; }
+  .topbar nav { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 44px 20px; text-align: center; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .collection, .craft { padding: 0 20px 60px; }
+  .craft-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- antique details ---------- */
+.stamp {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  font-family: "Abril Fatface", Georgia, serif;
+  font-size: 18px;
+  color: var(--red);
+  border: 4px double var(--red);
+  border-radius: 50%;
+  transform: rotate(14deg);
+  opacity: 0.85;
+}
+.collection h2::after, .craft h2::after {
+  content: "\2766";
+  margin-left: 16px;
+  color: var(--brass);
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 45px rgba(58, 40, 26, 0.55);
+  pointer-events: none;
+}
+.card::before {
+  content: "\2726";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--brass);
+}
+.card { position: relative; }
+.offer, .craft-box, .card { filter: sepia(0.12); }
+.topbar { box-shadow: 0 4px 10px rgba(58, 40, 26, 0.25); }
+
+/* ---------- skeleton watch: moving gears ---------- */
+.dial-skeleton { --dial: #1d140c; --tick: #efe3c8; cursor: pointer; }
+.dial-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.2), transparent 45%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.gear {
+  position: absolute;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--brass) 0 var(--tooth), transparent var(--tooth) calc(var(--tooth) * 2));
+  animation: spin calc(var(--t) / var(--speed, 1)) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+.gear::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #1d140c 0 14%, transparent 15%),
+    repeating-conic-gradient(#1d140c 0 14deg, transparent 14deg 60deg),
+    var(--brass);
+  box-shadow: inset 0 0 0 4px #8a6320;
+}
+.gear-a { width: 52%; height: 52%; left: 9%;    top: 34%;   --tooth: 9deg;  --t: 20s; }
+.gear-b { width: 34%; height: 34%; left: 52.4%; top: 17.2%; --tooth: 13.8deg; --t: 13s; --dir: reverse; }
+.gear-c { width: 24%; height: 24%; left: 57.2%; top: 64.7%; --tooth: 20deg; --t: 9s;  --dir: reverse; }
+
+.balance {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  left: 17%;
+  top: 11%;
+  border-radius: 50%;
+  border: 4px solid var(--brass);
+  background:
+    linear-gradient(var(--brass), var(--brass)) center / 100% 3px no-repeat,
+    linear-gradient(var(--brass), var(--brass)) center / 3px 100% no-repeat;
+  animation: swing calc(0.6s / var(--speed, 1)) ease-in-out infinite alternate;
+}
+.fast { --speed: 8; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes swing {
+  from { transform: rotate(-110deg); }
+  to   { transform: rotate(110deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear, .balance { animation: none; }
+}
+
+/* ---------- realistic case, strap and crown ---------- */
+.watch {
+  position: relative;
+  width: min(400px, 82vw);
+  margin: 150px auto 150px;
+}
+.case {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 16px;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, #f4e2a8, #8a6320, #f4e2a8, #6b4a16, #f4e2a8, #8a6320, #f4e2a8);
+  box-shadow: 0 22px 40px rgba(58, 40, 26, 0.5), inset 0 0 0 3px rgba(58, 40, 26, 0.6);
+}
+.case .big {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85), 0 0 0 3px #3a281a;
+}
+.crown {
+  position: absolute;
+  z-index: 1;
+  right: -16px;
+  top: calc(50% - 26px);
+  width: 24px;
+  height: 52px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, #8a6320 0 3px, #f4e2a8 3px 6px);
+  box-shadow: 2px 3px 6px rgba(58, 40, 26, 0.5);
+}
+.strap {
+  position: absolute;
+  z-index: 0;
+  left: 27%;
+  width: 46%;
+  height: 52%;
+  background: linear-gradient(90deg, #3b2412, #6a4325 40%, #3b2412);
+  box-shadow: 0 6px 14px rgba(58, 40, 26, 0.4);
+}
+.strap::after {
+  content: "";
+  position: absolute;
+  inset: 10px 12px;
+  border: 2px dashed rgba(239, 227, 200, 0.55);
+}
+.strap.top { bottom: 80%; border-radius: 26px 26px 4px 4px; }
+.strap.top::after { border-bottom: 0; }
+.strap.bottom { top: 80%; border-radius: 4px 4px 26px 26px; }
+.strap.bottom::after { border-top: 0; }
+
+/* pointed metal hands and a ticking second hand */
+.dial-skeleton .hand.hour,
+.dial-skeleton .hand.minute {
+  background: linear-gradient(90deg, #f4e2a8, #b8862b);
+  clip-path: polygon(50% 0, 100% 78%, 50% 100%, 0 78%);
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.7));
+}
+.dial-skeleton .hand.hour { width: 7%; }
+.dial-skeleton .hand.minute { width: 5%; }
+#second-hand { transition: transform 0.3s cubic-bezier(0.4, 2.3, 0.6, 1); }
